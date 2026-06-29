@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 Aula no Ateliê — Ateliê das Palavras | Português 6º ano</title>
+<style>
+  :root{
+    --rosa:#db2777; --rosa-esc:#9d174d; --rosa-claro:#fbcfe8;
+    --laranja:#f97316; --laranja-claro:#fed7aa;
+    --roxo:#9333ea; --azul:#2563eb;
+    --amarelo:#f59e0b; --amarelo-claro:#fde68a;
+    --coral:#f43f5e; --coral-claro:#fda4af;
+    --tinta:#6b1248; --tinta2:#9d4b7c; --papel:#fff5f9; --branco:#fff;
+    --verde-ok:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6;padding:16px;}
+  .container{max-width:840px;margin:0 auto;}
+  .topo{background:linear-gradient(135deg,#db2777,#9333ea 60%,#f97316);border-radius:18px;padding:30px 26px;color:#fff;text-align:center;box-shadow:0 8px 24px rgba(219,39,119,.3);margin-bottom:18px;position:relative;overflow:hidden;}
+  .topo::after{content:"🎨🖌️🖼️";position:absolute;right:14px;top:8px;font-size:1.4em;opacity:.4;}
+  .topo h1{font-size:1.7em;margin-bottom:6px;}
+  .topo .sub{opacity:.97;font-size:1.02em;}
+  .topo .narr{margin-top:12px;font-style:italic;font-size:.95em;border-top:1px dashed rgba(255,255,255,.5);padding-top:10px;color:#fff0f7;}
+
+  .painel{background:var(--branco);border:1.5px solid var(--rosa-claro);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}
+  .painel .salvo{font-size:.85em;color:var(--tinta2);}
+  .painel .botoes{display:flex;gap:6px;flex-wrap:wrap;}
+  .painel button{border:none;border-radius:8px;padding:7px 12px;font-size:.82em;font-weight:700;cursor:pointer;color:#fff;}
+  .b-exp{background:var(--rosa);} .b-imp{background:var(--roxo);} .b-zerar{background:var(--coral);}
+
+  .barra-geral{background:var(--branco);border:1.5px solid var(--rosa-claro);border-radius:12px;padding:12px 16px;margin-bottom:18px;}
+  .barra-geral .lab{font-size:.9em;font-weight:700;color:var(--rosa-esc);margin-bottom:6px;display:flex;justify-content:space-between;}
+  .barra-track{height:14px;background:var(--rosa-claro);border-radius:8px;overflow:hidden;}
+  .barra-fill{height:100%;background:linear-gradient(90deg,var(--rosa),var(--laranja));width:0;transition:width .4s;}
+
+  .bloco{background:var(--branco);border:2px solid var(--rosa-claro);border-radius:16px;margin-bottom:18px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.05);}
+  .bloco.bloqueado{opacity:.55;}
+  .bloco-cab{background:linear-gradient(135deg,#9d174d,#db2777);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+  .bloco-cab .nb{background:rgba(255,255,255,.25);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;}
+  .bloco-cab .tit{flex:1;font-weight:800;font-size:1.08em;}
+  .bloco-cab .estado{font-size:1.3em;}
+  .bloco-corpo{padding:20px;display:none;}
+  .bloco.aberto .bloco-corpo{display:block;}
+  .bloco-corpo h3{color:var(--rosa-esc);margin:16px 0 8px;font-size:1.05em;}
+  .bloco-corpo p{margin-bottom:10px;}
+  .bloco-corpo .destaque{background:var(--amarelo-claro);border-left:4px solid var(--amarelo);padding:8px 12px;border-radius:6px;margin:10px 0;}
+  .bloco-corpo .exemplo{background:#fdf2f8;border:1px solid var(--rosa-claro);border-radius:8px;padding:8px 12px;margin:8px 0;font-style:italic;}
+  b,strong{color:var(--rosa-esc);}
+
+  .pergunta{margin-top:16px;background:#fff7ed;border:1.5px solid var(--laranja-claro);border-radius:10px;padding:12px 14px;}
+  .pergunta .pq{font-weight:700;color:var(--tinta);margin-bottom:8px;}
+  .pergunta textarea{width:100%;min-height:64px;border:1.5px solid var(--rosa-claro);border-radius:8px;padding:8px;font-family:inherit;font-size:.95em;resize:vertical;}
+  .pergunta textarea.ok{border-color:var(--verde-ok);background:#f0fdf4;}
+
+  .modelo{display:none;margin-top:10px;background:#fdf2f8;border:1.5px solid var(--rosa-claro);border-radius:8px;padding:10px 12px;font-size:.93em;}
+  .modelo.mostra{display:block;}
+  .modelo .mt{font-weight:800;color:var(--rosa-esc);margin-bottom:4px;}
+
+  .acao-bloco{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+  .btn-conferir{background:var(--rosa);color:#fff;border:none;border-radius:10px;padding:12px;font-size:1em;font-weight:800;cursor:pointer;opacity:.5;}
+  .btn-conferir.ativo{opacity:1;}
+  .autoaval{display:none;gap:8px;flex-wrap:wrap;}
+  .autoaval.mostra{display:flex;}
+  .autoaval span{font-weight:700;align-self:center;color:var(--tinta2);}
+  .autoaval button{border:2px solid;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#fff;}
+  .btn-acertei{border-color:var(--verde-ok);color:var(--verde-ok);}
+  .btn-acertei.sel{background:var(--verde-ok);color:#fff;}
+  .btn-revisar{border-color:var(--amarelo);color:#b45309;}
+  .btn-revisar.sel{background:var(--amarelo);color:#fff;}
+
+  .final{background:#fff1f2;border:2.5px solid var(--coral);border-radius:16px;padding:22px;margin-bottom:18px;display:none;}
+  .final.mostra{display:block;}
+  .final h2{color:var(--coral);margin-bottom:12px;}
+  .final ol{margin-left:20px;}
+  .final li{margin-bottom:9px;}
+  .resumo-auto{background:var(--branco);border:2px solid var(--rosa-claro);border-radius:16px;padding:20px;margin-bottom:18px;display:none;}
+  .resumo-auto.mostra{display:block;}
+  .resumo-auto h2{color:var(--rosa-esc);margin-bottom:10px;}
+  .placar{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;}
+  .placar div{flex:1;min-width:120px;text-align:center;background:#fdf2f8;border-radius:10px;padding:12px;}
+  .placar .n{font-size:1.8em;font-weight:900;color:var(--rosa-esc);}
+  .rodape{text-align:center;color:var(--rosa-esc);font-style:italic;padding:16px;}
+  @media(max-width:600px){.topo h1{font-size:1.3em;}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="topo">
+    <h1>🎨 Aula no Ateliê — Ateliê das Palavras</h1>
+    <div class="sub">Português · 6º ano · Adjetivos</div>
+    <div class="narr">Bem-vindo(a), jovem artista! Aqui você vai pintar as palavras com adjetivos: aprender os tipos, deixar tudo no feminino e no plural e descobrir os graus. Avance uma pincelada de cada vez — a próxima só abre quando você termina a anterior. 🖌️</div>
+  </div>
+
+  <div class="painel">
+    <div class="salvo" id="salvoInfo">💾 Progresso salvo sozinho neste navegador.</div>
+    <div class="botoes">
+      <button class="b-exp" onclick="exportar()">📥 Exportar</button>
+      <button class="b-imp" onclick="document.getElementById('arq').click()">📤 Importar</button>
+      <button class="b-zerar" onclick="zerar()">🗑️ Zerar</button>
+      <input type="file" id="arq" accept=".json" style="display:none" onchange="importar(event)">
+    </div>
+  </div>
+
+  <div class="barra-geral">
+    <div class="lab"><span>🧭 Sua jornada no ateliê</span><span id="progTxt">0 de 8 pinceladas</span></div>
+    <div class="barra-track"><div class="barra-fill" id="progFill"></div></div>
+  </div>
+
+  <div id="blocos"></div>
+
+  <div class="final" id="boxPegadinhas">
+    <h2>⚠️ As 10 pegadinhas mais comuns da prova</h2>
+    <ol>
+      <li><b>Adjetivo é o que caracteriza o substantivo.</b> Ele dá uma qualidade, estado ou condição ("dia <u>frio</u>", "menino <u>esperto</u>").</li>
+      <li><b>Simples × composto:</b> o que conta é o número de palavras. "Azul-marinho" (composto) × "azulado" (simples).</li>
+      <li><b>Primitivo × derivado:</b> derivado nasce de outra palavra ("saboroso" vem de "sabor"); primitivo não ("forte", "bonito").</li>
+      <li><b>Pátrio</b> indica lugar de origem (brasileiro, mineiro, africano, amazonense).</li>
+      <li><b>Locução adjetiva</b> é um grupo de palavras com papel de adjetivo (preposição + substantivo): "de boi" = bovina.</li>
+      <li><b>Uniforme × biforme:</b> uniforme tem uma só forma (feliz, simples); biforme muda do masculino para o feminino (esperto/esperta).</li>
+      <li><b>Uniforme não é invariável!</b> Ele não muda no gênero, mas muda no plural: "aluno feliz" → "alunos felizes".</li>
+      <li><b>Comparativo compara dois:</b> tão...quanto (igualdade), mais...que (superioridade), menos...que (inferioridade).</li>
+      <li><b>"Muito importante"</b> é superlativo absoluto <u>analítico</u>; <b>"importantíssima"</b> é absoluto <u>sintético</u> (uma palavra só).</li>
+      <li><b>"O mais ... de todos"</b> é superlativo <u>relativo</u> (compara com um grupo); cuidado para não confundir com o absoluto.</li>
+    </ol>
+  </div>
+
+  <div class="resumo-auto" id="boxResumo">
+    <h2>📊 Sua autoavaliação</h2>
+    <p>Você terminou todas as pinceladas do ateliê! Veja como se saiu:</p>
+    <div class="placar">
+      <div><div class="n" id="plAcertei">0</div>Marquei "Acertei"</div>
+      <div><div class="n" id="plRevisar">0</div>Marquei "Preciso revisar"</div>
+    </div>
+    <p style="margin-top:12px" id="dicaFinal"></p>
+  </div>
+
+  <div class="rodape">🎨 Cada palavra pintada é uma vitória. Boa sorte na prova, artista das palavras!</div>
+</div>
+
+<script>
+const CHAVE='port6_adj_leituraguiada_v1';
+
+const BLOCOS=[
+ {
+  titulo:"O que é adjetivo",
+  corpo:`<p>Imagine que cada <b>substantivo</b> (nome de coisa, pessoa, lugar) é um desenho a lápis. O <b>adjetivo</b> é a <b>tinta</b> que pinta esse desenho, dando a ele uma <b>qualidade, um estado, uma condição ou um julgamento</b>.</p>
+  <div class="exemplo">casa <b>bonita</b> · dia <b>frio</b> · menino <b>esperto</b> · comida <b>saborosa</b></div>
+  <p>Sem o adjetivo, sabemos só o nome da coisa. Com ele, sabemos <b>como</b> a coisa é. Por isso, em um texto, os adjetivos são tão importantes: eles descrevem e ajudam a sentir o que está sendo contado.</p>
+  <div class="destaque">💡 Truque: para achar o adjetivo, encontre o substantivo e pergunte "como ele é?". A resposta costuma ser o adjetivo.</div>`,
+  perguntas:[
+   {q:"Com suas palavras, explique o que faz um adjetivo.",m:"O adjetivo caracteriza o substantivo: ele dá uma qualidade, estado, condição ou julgamento ao nome. Por exemplo, em 'dia frio', 'frio' é o adjetivo que diz como o dia é."},
+   {q:"Na frase 'O menino esperto resolveu o problema difícil', quais são os adjetivos e que substantivo cada um caracteriza?",m:"'Esperto' caracteriza 'menino' e 'difícil' caracteriza 'problema'. Os dois são adjetivos porque dizem como são o menino e o problema."},
+   {q:"Por que os adjetivos são importantes em uma notícia ou história?",m:"Porque eles descrevem e avaliam, dando detalhes e emoção ao texto. Ajudam o leitor a imaginar como são as pessoas, os lugares e as coisas, e a entender melhor a informação."}
+  ]
+ },
+ {
+  titulo:"Tipos de adjetivo: simples, composto, primitivo, derivado e pátrio",
+  corpo:`<p>Os adjetivos podem ser classificados de três maneiras. Você pode usar mais de uma ao mesmo tempo!</p>
+  <h3>1) Simples × Composto (conta o número de palavras)</h3>
+  <p><b>Simples</b> = formado por <u>uma</u> palavra: casa <b>confortável</b>, escola <b>grande</b>.<br><b>Composto</b> = formado por <u>mais de uma</u> palavra (em geral com hífen): calça <b>azul-marinho</b>, povo <b>latino-americano</b>.</p>
+  <h3>2) Primitivo × Derivado (de onde a palavra veio)</h3>
+  <p><b>Primitivo</b> = <u>não</u> vem de outra palavra: carro <b>forte</b>, criança <b>bonita</b>.<br><b>Derivado</b> = <u>nasce</u> de outra palavra: bolo <b>saboroso</b> (vem de "sabor"), mar <b>azulado</b> (vem de "azul").</p>
+  <h3>3) Pátrio (indica lugar de origem)</h3>
+  <p>Refere-se a continentes, países, regiões, estados ou cidades: equipes <b>africanas</b>, empresa <b>amazonense</b>, comida <b>brasileira</b>.</p>
+  <div class="destaque">💡 Um mesmo adjetivo pode ter várias classificações: "saboroso" é simples (uma palavra) E derivado (vem de "sabor").</div>`,
+  perguntas:[
+   {q:"Qual a diferença entre adjetivo simples e composto? Dê um exemplo de cada.",m:"Simples tem uma só palavra (ex.: 'grande', 'confortável'); composto tem mais de uma palavra, geralmente com hífen (ex.: 'azul-marinho', 'latino-americano')."},
+   {q:"Classifique 'azulado' em primitivo ou derivado e explique.",m:"É derivado, porque nasce de outra palavra: 'azulado' vem de 'azul'. Já um adjetivo primitivo não vem de outra palavra (como 'forte' ou 'bonito')."},
+   {q:"O que é um adjetivo pátrio? Dê dois exemplos.",m:"É o adjetivo que indica o lugar de origem (país, estado, região, cidade). Exemplos: 'brasileiro', 'mineiro', 'africano', 'amazonense'."}
+  ]
+ },
+ {
+  titulo:"Locução adjetiva",
+  corpo:`<p>Às vezes, no lugar de um adjetivo sozinho, usamos um <b>grupinho de palavras</b> que faz o mesmo papel. Esse grupinho se chama <b>locução adjetiva</b>. Quase sempre ele é formado por <b>preposição + substantivo</b>.</p>
+  <div class="exemplo">produção <b>de energia</b> · colegas <b>de turma</b> · luz <b>do sol</b> · bichinhos <b>de pelúcia</b></div>
+  <p>Muitas locuções adjetivas podem ser trocadas por <b>um único adjetivo</b> com o mesmo sentido:</p>
+  <div class="exemplo">carne <b>de boi</b> = carne <b>bovina</b><br>amor <b>de irmão</b> = amor <b>fraternal</b><br>atitude <b>de criança</b> = atitude <b>infantil</b><br>reunião <b>de família</b> = reunião <b>familiar</b></div>
+  <div class="destaque">💡 Teste: se você consegue trocar o grupo de palavras por um adjetivo só, sem mudar o sentido, então é uma locução adjetiva.</div>`,
+  perguntas:[
+   {q:"O que é uma locução adjetiva e de que ela costuma ser formada?",m:"É um grupo de palavras que tem função de adjetivo (caracteriza um substantivo). Costuma ser formada por preposição + substantivo, como 'de energia', 'do sol', 'de turma'."},
+   {q:"Transforme em adjetivo: 'mulheres de coragem' e 'trajeto de noite'.",m:"'Mulheres de coragem' = mulheres corajosas; 'trajeto de noite' = trajeto noturno."},
+   {q:"Na expressão 'bichinhos de pelúcia', qual é a locução adjetiva e a que substantivo ela se refere?",m:"A locução adjetiva é 'de pelúcia' e se refere ao substantivo 'bichinhos' (diz como/de que são os bichinhos)."}
+  ]
+ },
+ {
+  titulo:"Flexão de gênero e número",
+  corpo:`<p>O adjetivo é uma palavra <b>variável</b>: ele muda para <b>combinar</b> (concordar) com o substantivo em <b>gênero</b> (masculino/feminino), <b>número</b> (singular/plural) e <b>grau</b>.</p>
+  <h3>Número</h3>
+  <p>O plural costuma ser feito acrescentando <b>-s</b> no fim: menina <b>esperta</b> → meninas <b>espertas</b>; aluno <b>feliz</b> → alunos <b>felizes</b>.</p>
+  <h3>Gênero: uniforme × biforme</h3>
+  <p>🟦 <b>Adjetivo uniforme</b>: tem <u>uma só forma</u> para masculino e feminino.<br><i>A cientista é <b>inteligente</b> / O estudante é <b>inteligente</b></i>. Outros: feliz, eficaz, simples, doente, importante, comum.</p>
+  <p>🟥 <b>Adjetivo biforme</b>: tem <u>duas formas</u>, uma para o masculino e outra para o feminino.<br><i>O pesquisador <b>trabalhador</b> / A pesquisadora <b>trabalhadora</b></i>. Outros: ativo/ativa, corajoso/corajosa, pequeno/pequena, velho/velha.</p>
+  <div class="destaque">⚠️ Cuidado: "uniforme" não quer dizer "invariável". O uniforme não muda no gênero, mas muda no número: "aluno feliz" → "alunos felizes".</div>`,
+  perguntas:[
+   {q:"Em quais três coisas o adjetivo pode variar?",m:"Em gênero (masculino/feminino), número (singular/plural) e grau. Ele varia para concordar com o substantivo a que se refere."},
+   {q:"Qual a diferença entre adjetivo uniforme e biforme? Dê um exemplo de cada.",m:"Uniforme tem uma só forma para os dois gêneros (ex.: 'feliz', 'simples', 'inteligente'); biforme tem forma diferente no masculino e no feminino (ex.: 'esperto/esperta', 'corajoso/corajosa')."},
+   {q:"Por que 'feliz' continua sendo uniforme mesmo virando 'felizes' no plural?",m:"Porque ser uniforme se refere ao GÊNERO: 'feliz' não muda do masculino para o feminino. A mudança para 'felizes' é só de NÚMERO (plural), e todo adjetivo pode variar em número."}
+  ]
+ },
+ {
+  titulo:"O grau do adjetivo (visão geral)",
+  corpo:`<p>O <b>grau</b> mostra a <b>intensidade</b> da qualidade — o quanto de uma característica algo tem. Há dois grandes caminhos:</p>
+  <p>⚖️ <b>Comparativo</b>: <u>compara dois elementos</u> (uma coisa com outra). Ex.: "João é <b>mais alto que</b> Pedro".</p>
+  <p>🔝 <b>Superlativo</b>: <u>destaca a qualidade no grau mais alto</u>. Ex.: "João é <b>altíssimo</b>" ou "João é <b>o mais alto da</b> turma".</p>
+  <div class="destaque">💡 Pergunta-chave: a frase <b>compara duas coisas</b>? Então é comparativo. A frase <b>exagera/destaca</b> uma qualidade (sozinha ou dentro de um grupo)? Então é superlativo.</div>
+  <p>Nas próximas pinceladas vamos abrir cada um desses graus com calma.</p>`,
+  perguntas:[
+   {q:"O que o grau do adjetivo mostra?",m:"Mostra a intensidade da qualidade, ou seja, o quanto de uma característica algo ou alguém tem."},
+   {q:"Qual a diferença básica entre comparativo e superlativo?",m:"O comparativo compara dois elementos (uma coisa com outra). O superlativo destaca a qualidade no grau mais alto, sozinha ou dentro de um grupo."},
+   {q:"Em 'Ana é mais rápida que Bia', estamos diante de comparativo ou superlativo? Por quê?",m:"Comparativo, porque a frase compara dois elementos (Ana e Bia) usando 'mais ... que'."}
+  ]
+ },
+ {
+  titulo:"Grau comparativo: igualdade, superioridade e inferioridade",
+  corpo:`<p>O <b>comparativo</b> compara <b>dois elementos</b> e tem três tipos. Repare nas palavras-chave:</p>
+  <h3>⚖️ De igualdade</h3>
+  <p>Usa <b>tão ... quanto</b> (ou "tão...como"). As duas coisas têm a qualidade no mesmo nível.<br><i>"A paciência é <b>tão</b> importante <b>quanto</b> a dedicação."</i></p>
+  <h3>⬆️ De superioridade</h3>
+  <p>Usa <b>mais ... (do) que</b>. A primeira coisa tem MAIS da qualidade.<br><i>"A paciência é <b>mais</b> importante <b>que</b> a dedicação."</i></p>
+  <h3>⬇️ De inferioridade</h3>
+  <p>Usa <b>menos ... (do) que</b>. A primeira coisa tem MENOS da qualidade.<br><i>"A paciência é <b>menos</b> importante <b>que</b> a dedicação."</i></p>
+  <div class="destaque">⚠️ Atenção: "muito importante" NÃO é comparativo, porque não compara duas coisas. Isso é superlativo (próxima pincelada).</div>`,
+  perguntas:[
+   {q:"Quais são os três tipos de comparativo e as palavras-chave de cada um?",m:"De igualdade (tão...quanto/como), de superioridade (mais...que) e de inferioridade (menos...que)."},
+   {q:"Classifique o grau: 'Este filme é menos violento do que o primeiro.'",m:"Comparativo de inferioridade, por causa de 'menos ... do que' (compara dois filmes, e o primeiro elemento tem menos da qualidade)."},
+   {q:"Classifique o grau: 'Sou tão capaz quanto você.'",m:"Comparativo de igualdade, por causa de 'tão ... quanto' (os dois têm a mesma capacidade)."}
+  ]
+ },
+ {
+  titulo:"Grau superlativo: absoluto e relativo",
+  corpo:`<p>O <b>superlativo</b> destaca a qualidade no grau mais alto. Ele se divide em <b>absoluto</b> (sem comparar com ninguém) e <b>relativo</b> (compara um elemento com um grupo).</p>
+  <h3>Absoluto (sozinho, sem grupo)</h3>
+  <p>⭐ <b>Sintético</b>: uma palavra só, com fim especial. <i>"A paciência é <b>importantíssima</b>."</i><br>⭐ <b>Analítico</b>: usa <b>muito / bem / bastante / extremamente</b> + adjetivo. <i>"A paciência é <b>muito</b> importante."</i></p>
+  <h3>Relativo (dentro de um grupo)</h3>
+  <p>🏆 <b>De superioridade</b>: <b>o/a mais ... de</b> (um grupo). <i>"É a mais importante <b>de</b> todas."</i><br>🏅 <b>De inferioridade</b>: <b>o/a menos ... de</b> (um grupo). <i>"É a menos importante <b>de</b> todas."</i></p>
+  <div class="destaque">⚠️ Pegadinha campeã: "o <b>mais</b> ... <b>de</b> todos" é RELATIVO (tem um grupo). "<b>muito</b> ..." é ABSOLUTO analítico (sozinho). Procure a palavra "de (um grupo)" no fim!</div>`,
+  perguntas:[
+   {q:"Qual a diferença entre superlativo absoluto e relativo?",m:"O absoluto destaca a qualidade sem comparar com um grupo (ex.: 'importantíssima', 'muito importante'). O relativo compara um elemento com um grupo (ex.: 'a mais importante de todas')."},
+   {q:"Classifique: 'O filho da Sandra é o mais quieto da turma.'",m:"Superlativo relativo de superioridade, por causa de 'o mais ... da turma' (compara um elemento com o grupo 'turma')."},
+   {q:"Classifique: 'Fernando está muito nervoso.'",m:"Superlativo absoluto analítico, porque usa 'muito + adjetivo' e não compara com um grupo."}
+  ]
+ },
+ {
+  titulo:"Montando o superlativo absoluto sintético",
+  corpo:`<p>O <b>superlativo absoluto sintético</b> é aquele de <b>uma palavra só</b>. A maioria termina em <b>-íssimo(a)</b>, mas existem alguns fins especiais:</p>
+  <div class="exemplo">alto → alt<b>íssimo</b> · triste → trist<b>íssimo</b> · famoso → famos<b>íssimo</b> · disputada → disputad<b>íssima</b></div>
+  <h3>Fins especiais</h3>
+  <p>• Termina em <b>-z</b> → vira <b>-císsimo</b>: feliz → feli<b>císsimo</b>; veloz → velo<b>císsimo</b>; capaz → capa<b>císsimo</b>.<br>
+  • Termina em <b>-vel</b> → vira <b>-bilíssimo</b>: terrível → terri<b>bilíssimo</b>; amável → ama<b>bilíssimo</b>.<br>
+  • Alguns são bem diferentes: pobre → pau<b>pérrimo</b>; humilde → hum<b>ílimo</b>; fácil → fac<b>ílimo</b>.</p>
+  <p>E lembre dos <b>irregulares</b> do grau: bom → ótimo; mau → péssimo; grande → máximo; pequeno → mínimo.</p>
+  <div class="destaque">⚠️ Se aparecer "muito + adjetivo" (duas palavras), é ANALÍTICO. O sintético é sempre UMA palavra só.</div>`,
+  perguntas:[
+   {q:"Como costuma terminar o superlativo absoluto sintético? Dê dois exemplos.",m:"Costuma terminar em '-íssimo(a)'. Exemplos: 'altíssimo', 'tristíssimo', 'famosíssimo', 'disputadíssima' (qualquer adjetivo virado em -íssimo)."},
+   {q:"Passe para o superlativo absoluto sintético: 'feliz' e 'terrível'.",m:"'Feliz' → 'felicíssimo' (termina em -z, vira -císsimo). 'Terrível' → 'terribilíssimo' (termina em -vel, vira -bilíssimo)."},
+   {q:"Por que 'muito honesto' NÃO é superlativo absoluto sintético?",m:"Porque ele tem duas palavras ('muito' + adjetivo), então é o superlativo absoluto ANALÍTICO. O sintético seria uma palavra só: 'honestíssimo'."}
+  ]
+ }
+];
+
+let estado=JSON.parse(localStorage.getItem(CHAVE)||'null')||{respostas:{},conferido:{},auto:{},abertos:{}};
+
+function salvar(){
+  estado.ts=new Date().toLocaleString('pt-BR');
+  localStorage.setItem(CHAVE,JSON.stringify(estado));
+  document.getElementById('salvoInfo').textContent='💾 Salvo sozinho · último: '+estado.ts;
+}
+
+function render(){
+  const cont=document.getElementById('blocos');
+  cont.innerHTML='';
+  BLOCOS.forEach((b,i)=>{
+    const desbloqueado = i===0 || estado.conferido[i-1];
+    const aberto = estado.abertos[i] && desbloqueado;
+    const div=document.createElement('div');
+    div.className='bloco'+(aberto?' aberto':'')+(desbloqueado?'':' bloqueado');
+    let perg='';
+    b.perguntas.forEach((p,j)=>{
+      const val=(estado.respostas[i]&&estado.respostas[i][j])||'';
+      const okcls=val.trim().length>=3?'ok':'';
+      perg+=`<div class="pergunta">
+        <div class="pq">${j+1}) ${p.q}</div>
+        <textarea data-b="${i}" data-p="${j}" class="${okcls}" oninput="resp(${i},${j},this.value)" ${estado.conferido[i]?'disabled':''}>${val.replace(/</g,'&lt;')}</textarea>
+        <div class="modelo ${estado.conferido[i]?'mostra':''}" id="m${i}_${j}"><div class="mt">✅ Resposta-modelo</div>${p.m}</div>
+      </div>`;
+    });
+    const auto=estado.auto[i];
+    div.innerHTML=`
+      <div class="bloco-cab" onclick="toggle(${i},${desbloqueado})">
+        <div class="nb">${desbloqueado?(i+1):'🔒'}</div>
+        <div class="tit">Pincelada ${i+1} — ${b.titulo}</div>
+        <div class="estado">${estado.conferido[i]?'✅':(desbloqueado?'▾':'🔒')}</div>
+      </div>
+      <div class="bloco-corpo">
+        ${b.corpo}
+        ${perg}
+        <div class="acao-bloco">
+          <button class="btn-conferir" id="conf${i}" onclick="conferir(${i})">🔎 Conferir respostas</button>
+          <div class="autoaval ${estado.conferido[i]?'mostra':''}" id="aa${i}">
+            <span>Como você se saiu nesta pincelada?</span>
+            <button class="btn-acertei ${auto==='acertei'?'sel':''}" onclick="marcar(${i},'acertei')">😀 Acertei</button>
+            <button class="btn-revisar ${auto==='revisar'?'sel':''}" onclick="marcar(${i},'revisar')">📌 Preciso revisar</button>
+          </div>
+        </div>
+      </div>`;
+    cont.appendChild(div);
+    if(aberto) setTimeout(()=>checarBotao(i),0);
+  });
+  atualizarProgresso();
+}
+
+function toggle(i,desbloqueado){
+  if(!desbloqueado) return;
+  estado.abertos[i]=!estado.abertos[i];
+  salvar(); render();
+}
+function resp(i,j,v){
+  estado.respostas[i]=estado.respostas[i]||{};
+  estado.respostas[i][j]=v;
+  const ta=document.querySelector(`textarea[data-b="${i}"][data-p="${j}"]`);
+  if(ta) ta.className=v.trim().length>=3?'ok':'';
+  checarBotao(i); salvar();
+}
+function checarBotao(i){
+  const btn=document.getElementById('conf'+i); if(!btn) return;
+  const rs=estado.respostas[i]||{};
+  let ok=true;
+  for(let j=0;j<BLOCOS[i].perguntas.length;j++){ if(!rs[j]||rs[j].trim().length<3) ok=false; }
+  btn.classList.toggle('ativo',ok);
+}
+function conferir(i){
+  const rs=estado.respostas[i]||{};
+  for(let j=0;j<BLOCOS[i].perguntas.length;j++){ if(!rs[j]||rs[j].trim().length<3){ alert('Responda todas as perguntas (mínimo 3 letras) antes de conferir.'); return; } }
+  estado.conferido[i]=true;
+  estado.abertos[i]=true;
+  salvar(); render();
+  setTimeout(()=>{const el=document.getElementById('aa'+i); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});},80);
+}
+function marcar(i,tipo){
+  estado.auto[i]=tipo; salvar(); render();
+}
+function atualizarProgresso(){
+  const n=BLOCOS.filter((_,i)=>estado.conferido[i]).length;
+  document.getElementById('progTxt').textContent=n+' de '+BLOCOS.length+' pinceladas';
+  document.getElementById('progFill').style.width=(n/BLOCOS.length*100)+'%';
+  const todos=n===BLOCOS.length;
+  document.getElementById('boxPegadinhas').classList.toggle('mostra',todos);
+  document.getElementById('boxResumo').classList.toggle('mostra',todos);
+  if(todos){
+    const a=BLOCOS.filter((_,i)=>estado.auto[i]==='acertei').length;
+    const r=BLOCOS.filter((_,i)=>estado.auto[i]==='revisar').length;
+    document.getElementById('plAcertei').textContent=a;
+    document.getElementById('plRevisar').textContent=r;
+    document.getElementById('dicaFinal').innerHTML = r===0
+      ? '🏆 Você marcou "Acertei" em tudo! Dê uma última olhada nas 10 pegadinhas acima e está pronta para a prova.'
+      : '📌 Você marcou <b>'+r+'</b> pincelada(s) como "Preciso revisar". Volte a essas pinceladas e ao Mural de Cores antes da prova — foque nelas!';
+  }
+}
+function exportar(){
+  const blob=new Blob([JSON.stringify(estado,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='aula_no_atelie_progresso.json'; a.click();
+}
+function importar(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{ try{ estado=JSON.parse(ev.target.result); salvar(); render(); alert('Progresso importado! 🎉'); }catch(_){ alert('Arquivo inválido.'); } };
+  r.readAsText(f);
+}
+function zerar(){
+  if(confirm('Apagar TODO o progresso desta aula? (Para outra criança usar)')){
+    estado={respostas:{},conferido:{},auto:{},abertos:{}};
+    localStorage.removeItem(CHAVE); render();
+    document.getElementById('salvoInfo').textContent='💾 Progresso salvo sozinho neste navegador.';
+  }
+}
+if(estado.ts) document.getElementById('salvoInfo').textContent='💾 Salvo sozinho · último: '+estado.ts;
+if(Object.keys(estado.abertos).length===0) estado.abertos[0]=true;
+render();
+</script>
+</body>
+</html>
